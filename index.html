@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galibussines Finance</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <aside class="sidebar">
+            <div class="logo">Galibussines Finance</div>
+            <nav class="nav-menu">
+                <ul>
+                    <li>
+                        <a href="#tableauDeBord" class="nav-link active">
+                            <i class="fas fa-chart-line"></i> Tableau de Bord
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#formulaireEntreprise" class="nav-link">
+                            <i class="fas fa-building"></i> Formulaire Entreprise
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#formulaireSuivi" class="nav-link">
+                            <i class="fas fa-chart-bar"></i> Suivi Financier
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#bilanSection" class="nav-link">
+                            <i class="fas fa-file-invoice-dollar"></i> Bilan Mensuel
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#diagrammes" class="nav-link">
+                            <i class="fas fa-chart-pie"></i> Diagrammes
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="header">
+                <div class="header-left">
+                    <h1 class="page-title">Bienvenue</h1>
+                    <p class="subtitle">Gestion financière simplifiée</p>
+                </div>
+                <div class="header-right">
+                    <div class="pdg-item">
+                        <label for="nomPDGInput">Nom du PDG:</label>
+                        <input type="text" id="nomPDGInput" placeholder="Saisir le nom">
+                    </div>
+                    <div id="datetime"></div>
+                </div>
+            </header>
+
+            <section id="tableauDeBord" class="content-section active">
+                <div class="section-header">
+                    <h2>Tableau de Bord</h2>
+                </div>
+                <div class="info-card-container">
+                    <div class="info-card">
+                        <i class="fas fa-hand-holding-usd icon"></i>
+                        <div class="card-content">
+                            <p>Bénéfice Net</p>
+                            <span class="amount" id="beneficeNet">0 FCFA</span>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-wallet icon"></i>
+                        <div class="card-content">
+                            <p>Bénéfice Reçu</p>
+                            <span class="amount" id="beneficeRecu">0 FCFA</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <h3>Historique des Bilans Mensuels</h3>
+                    <table id="bilanTable">
+                        <thead>
+                            <tr>
+                                <th>Mois</th>
+                                <th>Entreprise</th>
+                                <th>Bénéfice Net</th>
+                                <th>Bénéfice Reçu</th>
+                                <th>Masse Salariale</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="formulaireEntreprise" class="content-section">
+                <div class="section-header">
+                    <h2>Formulaire Entreprise</h2>
+                </div>
+                <div class="transaction-form">
+                    <form id="formEntreprise">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="numeroRapportE">Numéro de Rapport:</label>
+                                <input type="text" id="numeroRapportE" name="numeroRapportE" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="entreprise">Nom de l'Entreprise:</label>
+                                <input type="text" id="entreprise" name="entreprise" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="nomDG">Nom du Directeur Général:</label>
+                                <input type="text" id="nomDG" name="nomDG" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="nomDC">Nom du Directeur Commercial:</label>
+                                <input type="text" id="nomDC" name="nomDC" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="masseSalariale">Masse Salariale (FCFA):</label>
+                                <input type="number" id="masseSalariale" name="masseSalariale" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="dateE">Date:</label>
+                                <input type="date" id="dateE" name="dateE" required>
+                            </div>
+                        </div>
+                        <div class="button-group">
+                            <button type="submit" class="btn primary">Enregistrer</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="table-container">
+                    <h3>Historique des entreprises</h3>
+                    <table id="entrepriseTable">
+                        <thead>
+                            <tr>
+                                <th>N° Rapport</th>
+                                <th>Entreprise</th>
+                                <th>Directeur Général</th>
+                                <th>Nom du PDG</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="formulaireSuivi" class="content-section">
+                <div class="section-header">
+                    <h2>Suivi Financier</h2>
+                </div>
+                <div class="transaction-form">
+                    <form id="formSuivi">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="numeroRapportS">Numéro de Rapport:</label>
+                                <input type="text" id="numeroRapportS" name="numeroRapportS" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="entrepriseSuivi">Entreprise:</label>
+                                <select id="entrepriseSuivi" name="entreprise" required>
+                                    <option value="">Sélectionnez une entreprise</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="achats">Achats (FCFA):</label>
+                                <input type="number" id="achats" name="achats" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="production">Production (FCFA):</label>
+                                <input type="number" id="production" name="production" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="ventes">Ventes (FCFA):</label>
+                                <input type="number" id="ventes" name="ventes" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="depenses">Dépenses (FCFA):</label>
+                                <input type="number" id="depenses" name="depenses" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="dateS">Date:</label>
+                                <input type="date" id="dateS" name="dateS" required>
+                            </div>
+                        </div>
+                        <div class="button-group">
+                            <button type="submit" class="btn primary">Enregistrer</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="table-container">
+                    <h3>Historique des suivis financiers</h3>
+                    <table id="suiviTable">
+                        <thead>
+                            <tr>
+                                <th>N° Rapport</th>
+                                <th>Entreprise</th>
+                                <th>Achats</th>
+                                <th>Production</th>
+                                <th>Ventes</th>
+                                <th>Dépenses</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="bilanSection" class="content-section">
+                <div class="section-header">
+                    <h2>Bilan Mensuel</h2>
+                </div>
+                <div class="transaction-form">
+                    <form id="formBilan">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="moisBilan">Mois :</label>
+                                <select id="moisBilan" name="moisBilan" required>
+                                    <option value="">Sélectionnez un mois</option>
+                                    <option value="janvier">Janvier</option>
+                                    <option value="fevrier">Février</option>
+                                    <option value="mars">Mars</option>
+                                    <option value="avril">Avril</option>
+                                    <option value="mai">Mai</option>
+                                    <option value="juin">Juin</option>
+                                    <option value="juillet">Juillet</option>
+                                    <option value="aout">Août</option>
+                                    <option value="septembre">Septembre</option>
+                                    <option value="octobre">Octobre</option>
+                                    <option value="novembre">Novembre</option>
+                                    <option value="decembre">Décembre</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="anneeBilan">Année :</label>
+                                <input type="number" id="anneeBilan" name="anneeBilan" placeholder="Ex: 2023" min="1900" max="2100" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="entrepriseBilan">Entreprise:</label>
+                                <select id="entrepriseBilan" name="entrepriseBilan" required>
+                                    <option value="">Sélectionnez une entreprise</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="button-group">
+                            <button type="button" id="genererBilan" class="btn primary">Générer Bilan</button>
+                            <button type="button" id="imprimerBilan" class="btn secondary">Imprimer Bilan</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="bilan-resultats">
+                    <h3>Résultats du Bilan</h3>
+                    <p>Bénéfice Net : <span id="beneficeNetBilan">0 FCFA</span></p>
+                    <p>Bénéfice Reçu : <span id="beneficeRecuBilan">0 FCFA</span></p>
+                    <p>Masse Salariale : <span id="masseSalarialeBilan">0 FCFA</span></p>
+                    <p>Achats : <span id="achatsBilan">0 FCFA</span></p>
+                    <p>Production : <span id="productionBilan">0 FCFA</span></p>
+                    <p>Ventes : <span id="ventesBilan">0 FCFA</span></p>
+                    <p>Dépenses : <span id="depensesBilan">0 FCFA</span></p>
+                </div>
+            </section>
+
+            <section id="diagrammes" class="content-section">
+                <div class="section-header">
+                    <h2>Diagrammes et Conseils</h2>
+                </div>
+                <div class="chart-selection-form">
+                    <div class="form-group">
+                        <label for="entrepriseDiagramme">Entreprise:</label>
+                        <select id="entrepriseDiagramme" required>
+                            <option value="">Sélectionnez une entreprise</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="moisDiagramme">Mois :</label>
+                        <select id="moisDiagramme" name="moisDiagramme" required>
+                            <option value="">Sélectionnez un mois</option>
+                            <option value="janvier">Janvier</option>
+                            <option value="fevrier">Février</option>
+                            <option value="mars">Mars</option>
+                            <option value="avril">Avril</option>
+                            <option value="mai">Mai</option>
+                            <option value="juin">Juin</option>
+                            <option value="juillet">Juillet</option>
+                            <option value="aout">Août</option>
+                            <option value="septembre">Septembre</option>
+                            <option value="octobre">Octobre</option>
+                            <option value="novembre">Novembre</option>
+                            <option value="decembre">Décembre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="anneeDiagramme">Année :</label>
+                        <input type="number" id="anneeDiagramme" name="anneeDiagramme" placeholder="Ex: 2023" min="1900" max="2100" required>
+                    </div>
+                    <div class="button-group">
+                        <button type="button" id="genererDiagramme" class="btn primary">Générer Diagramme</button>
+                    </div>
+                </div>
+                <div class="chart-wrapper">
+                    <h3>Répartition du Bilan</h3>
+                    <canvas id="evolutionChart"></canvas>
+                </div>
+                <div class="bilan-conseils">
+                    <h3>Conseils pour l'évolution</h3>
+                    <div id="conseil-message" class="advice-box"></div>
+                    <button id="conseilBtn" class="btn primary">Afficher les conseils</button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <div id="print-receipt" style="display: none;">
+        <div class="receipt-header">
+            <h2 id="receipt-title">Récapitulatif du Bilan</h2>
+            <p><strong>Nom du PDG :</strong> <span id="receipt-pdg"></span></p>
+            <p><strong>Date et Heure :</strong> <span id="receipt-datetime"></span></p>
+        </div>
+        <div class="receipt-details">
+            <h3>Détails de l'entreprise</h3>
+            <p><strong>Entreprise :</strong> <span id="receipt-entreprise"></span></p>
+            <p><strong>Type d'entreprise :</strong> <span id="receipt-type"></span></p>
+            <p><strong>Mois :</strong> <span id="receipt-mois"></span></p>
+            <p><strong>Directeur Général :</strong> <span id="receipt-dg"></span></p>
+            <p><strong>Directeur Commercial :</strong> <span id="receipt-dc"></span></p>
+        </div>
+        <div class="receipt-results">
+            <h3>Résultats du Bilan</h3>
+            <p><strong>Bénéfice Net :</strong> <span id="receipt-benefice-net"></span></p>
+            <p><strong>Bénéfice Reçu :</strong> <span id="receipt-benefice-recu"></span></p>
+            <p><strong>Masse Salariale :</strong> <span id="receipt-masse-salariale"></span></p>
+            <p><strong>Achats :</strong> <span id="receipt-achats"></span></p>
+            <p><strong>Production :</strong> <span id="receipt-production"></span></p>
+            <p><strong>Ventes :</strong> <span id="receipt-ventes"></span></p>
+            <p><strong>Dépenses :</strong> <span id="receipt-depenses"></span></p>
+        </div>
+        <div class="receipt-chart-container">
+            <h3>Répartition du Bilan</h3>
+            <canvas id="receipt-chart"></canvas>
+        </div>
+        <div class="receipt-advice">
+            <h3>Conseils</h3>
+            <p id="receipt-conseil"></p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
